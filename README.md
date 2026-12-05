@@ -4,6 +4,17 @@ Cadence is a weekday planner for a small studio. A creator picks a topic and a c
 
 The public journal, pricing, and testimonials are a separate marketing site. They are not the posts on a creator's calendar.
 
+Website: https://imrandev.bd
+
+## Features
+
+- **One slot is a weekday, a channel, and a creator.** Saturday and Sunday are not slots. A creator can publish a blog post and a short social note on the same Monday because those are different channels. The same channel cannot take that Monday twice.
+- **The drafter is a template, not a remote model.** Each channel stores a template with {topic}, {audience}, and {channel}. When drafterEnabled is on, the planner and the POST_DRAFT job replace those tokens with the topic name, the audience line, and the channel name, then save a post with status drafted.
+- **Posted means posted in Cadence.** The status list is idea, drafted, approved, and posted. Marking posted writes an audit line and changes the badge. There is no social API, no email send, and no auto-post.
+- **The queue is visible.** Editors enqueue POST_DRAFT from the desk or leave a job for npm run jobs. The job record stores the payload, the result, and any error, including the message when the drafter flag is off.
+- **Permissions live in the database.** Creators read and write their own posts. Editors hold the rest of the desk except users.delete and roles.write. Admins keep those two. A creator who guesses an admin URL is turned away.
+- **The public journal is a different table.** Marketing articles, pricing, and testimonials are site content. They are not the posts on a creator's calendar, and exporting CSV does not mix the two.
+
 ## Stack
 
 Next.js 15 App Router, TypeScript, Tailwind CSS, ESLint, Prisma, SQLite, bcryptjs, and jose (httpOnly JWT). No paid APIs.
