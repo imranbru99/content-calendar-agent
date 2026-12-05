@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" role="img" aria-label="Letter length rule">
+  <rect width="240" height="80" rx="16" fill="#fffaf3"/>
+  <rect x="16" y="28" width="208" height="8" rx="4" fill="#e3d5c4"/>
+  <rect x="16" y="28" width="132" height="8" rx="4" fill="#b4532a"/>
+  <text x="16" y="58" fill="#1c1915" font-family="Georgia, serif" font-size="14">One story, then stop</text>
+</svg>

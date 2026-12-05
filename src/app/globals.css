@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #f3eee6;
+  --bg-elev: #fffaf3;
+  --ink: #1c1915;
+  --muted: #5e564c;
+  --line: #e3d5c4;
+  --brand: #1e3a5f;
+  --brand-ink: #f7f1e6;
+  --accent: #b4532a;
+  --ok: #1c6b45;
+  --warn: #8a5a00;
+  --bad: #8f2d2d;
+  --info: #1d4e89;
+  --soft: #f3e6d4;
+  --on-bad: #fff8f6;
+  --shadow: 0 18px 50px rgba(28, 25, 21, 0.08);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #12141c;
+  --bg-elev: #1c2030;
+  --ink: #f6efe6;
+  --muted: #c9bcae;
+  --line: #34384a;
+  --brand: #e4d0ae;
+  --brand-ink: #1a140c;
+  --accent: #f0a06a;
+  --ok: #9ed4b4;
+  --warn: #e6c36a;
+  --bad: #f0b4b4;
+  --info: #b7d0f2;
+  --soft: #2a3144;
+  --on-bad: #2a1212;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-info: var(--info);
+  --color-soft: var(--soft);
+  --font-sans: var(--font-outfit), "Segoe UI", sans-serif;
+  --font-display: var(--font-newsreader), Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 12%, transparent), transparent 26rem),
+    var(--bg);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  padding: 0.5rem 1rem;
+}
+
+.skip-link:focus { top: 1rem; }
+
+.prose p + p { margin-top: 0.9rem; }
+
+@media print {
+  header, footer, nav, aside, .no-print { display: none !important; }
+  body { background: white; color: black; }
+  main { padding: 0 !important; }
+  .print-sheet { border: 0 !important; box-shadow: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
